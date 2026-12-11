@@ -1,0 +1,1585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13 Friday | React Forms</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #faf8ef;
+  --white: #fffdf7;
+  --wine: #741725;
+  --wine-dark: #55101c;
+  --rose: #c98b91;
+  --pink: #f1d7d8;
+  --blush: #f7e9e5;
+  --cream: #f5e9c9;
+  --ink: #33272a;
+  --muted: #87777a;
+  --line: #e7d9d0;
+  --green: #89927b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 10%, #f5e4e3 0, transparent 25%),
+    radial-gradient(circle at 90% 35%, #f0e5d9 0, transparent 27%),
+    var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  padding: 26px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: auto;
+}
+
+/* TOP BAR */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 3px 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.topbar strong {
+  color: var(--wine);
+  font: 18px 'Playfair Display', serif;
+  letter-spacing: 0;
+}
+
+.back {
+  text-decoration: none;
+  color: var(--wine);
+}
+
+.back:hover {
+  color: var(--rose);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.35fr .8fr;
+  align-items: center;
+  padding: 60px;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 80% 30%, #a94b5c 0, transparent 30%),
+    linear-gradient(120deg, #4e1724, #741725 55%, #9b4651);
+  border-radius: 5px;
+  box-shadow: 0 15px 35px #54131d20;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 410px;
+  height: 410px;
+  border: 1px solid #f5d7c955;
+  border-radius: 50%;
+  right: 20px;
+  top: -80px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid #f5d7c955;
+  border-radius: 50%;
+  right: 75px;
+  top: -25px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.kicker {
+  color: #efc6bb;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font: normal clamp(65px, 8vw, 105px)/.95 'Italiana', serif;
+  letter-spacing: -2px;
+}
+
+.hero h1 em {
+  font-family: 'Playfair Display', serif;
+  font-weight: normal;
+  color: #f1c6b6;
+}
+
+.hero-desc {
+  color: #f0ded7;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 420px;
+  margin-top: 25px;
+}
+
+.hero-art {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.form-art {
+  width: 205px;
+  height: 260px;
+  margin: auto;
+  background: var(--paper);
+  color: var(--wine);
+  border-radius: 5px;
+  padding: 25px 20px;
+  transform: rotate(3deg);
+  box-shadow: 12px 15px 0 #3d101b55;
+  position: relative;
+}
+
+.form-art::before {
+  content: "APPLICATION FORM";
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.paper-line {
+  height: 7px;
+  background: #eadbd3;
+  border-radius: 10px;
+  margin: 13px 0;
+}
+
+.paper-line.short {
+  width: 65%;
+}
+
+.paper-box {
+  height: 43px;
+  border: 1px solid #d9c3b8;
+  border-radius: 3px;
+  margin-top: 20px;
+}
+
+.paper-stamp {
+  display: inline-block;
+  margin-top: 19px;
+  padding: 7px 13px;
+  border: 1px solid var(--wine);
+  color: var(--wine);
+  font: italic 12px 'Playfair Display', serif;
+  transform: rotate(-5deg);
+}
+
+.art-caption {
+  margin-top: 25px;
+  color: #f2d4c5;
+  font: italic 15px 'Playfair Display', serif;
+}
+
+/* MARQUEE */
+
+.marquee {
+  background: var(--wine);
+  color: #fff6e9;
+  padding: 13px;
+  text-align: center;
+  font: italic 13px 'Playfair Display', serif;
+  letter-spacing: 2px;
+  margin: 18px 0 40px;
+}
+
+/* INTRO */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 35px;
+  padding: 10px 5px 35px;
+  border-bottom: 1px solid var(--line);
+}
+
+.intro-label {
+  color: var(--wine);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding-top: 7px;
+}
+
+.intro h2 {
+  font: normal 30px 'Playfair Display', serif;
+  color: var(--wine);
+  margin-bottom: 12px;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 700px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin: 48px 0 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading h2 {
+  color: var(--wine);
+  font: normal 38px 'Italiana', serif;
+}
+
+.section-heading span {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+/* NAVIGATION BUTTONS */
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.hub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: var(--wine);
+  color: white;
+  padding: 20px 24px;
+  text-decoration: none;
+  border-radius: 40px;
+  box-shadow: 4px 5px 0 var(--cream), 5px 6px 0 #4e1724;
+  transition: .25s;
+}
+
+.hub-link:hover {
+  background: #963d4a;
+  transform: translateY(-3px);
+}
+
+.hub-link strong {
+  font: normal 18px 'Playfair Display', serif;
+}
+
+.hub-link small {
+  display: block;
+  color: #f0d5d1;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.hub-link .arrow {
+  color: #f5dcb5;
+  font-size: 20px;
+}
+
+/* CONTENT SECTIONS */
+
+.content-section {
+  margin-top: 65px;
+  scroll-margin-top: 25px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+  margin-bottom: 23px;
+}
+
+.section-title h2 {
+  color: var(--wine);
+  font: normal 37px 'Italiana', serif;
+}
+
+.section-title span {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 32px;
+  box-shadow: 0 8px 25px #54131d08;
+  position: relative;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25px;
+  right: 25px;
+  height: 3px;
+  background: var(--wine);
+}
+
+.panel h3 {
+  color: var(--wine);
+  font: normal 25px 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+.panel-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 24px;
+  max-width: 750px;
+}
+
+/* EXERCISE CARDS */
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.exercise-card {
+  background: #fbf5ed;
+  border: 1px solid #eadbd0;
+  padding: 22px;
+  border-radius: 5px;
+  transition: .25s;
+}
+
+.exercise-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px #54131d0d;
+}
+
+.exercise-card:nth-child(2) {
+  background: #fbefed;
+}
+
+.exercise-card:nth-child(3) {
+  background: #f5f0ee;
+}
+
+.exercise-number {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--rose);
+  margin-bottom: 14px;
+}
+
+.exercise-card h4 {
+  font: normal 21px 'Playfair Display', serif;
+  color: var(--wine);
+  margin-bottom: 9px;
+}
+
+.exercise-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin-bottom: 17px;
+}
+
+/* FORM ELEMENTS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #e2d2c8;
+  background: #fffdf8;
+  color: var(--ink);
+  border-radius: 3px;
+  outline: none;
+  font: 12px 'DM Sans', sans-serif;
+  transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px #74172512;
+  background: white;
+}
+
+textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b5a6a2;
+}
+
+/* BUTTONS */
+
+button {
+  background: var(--wine);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 21px;
+  font: 11px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: .2s;
+  margin: 3px 4px 3px 0;
+}
+
+button:hover {
+  background: #9a4350;
+  transform: translateY(-2px);
+}
+
+button.secondary {
+  background: #ead5d3;
+  color: var(--wine);
+}
+
+button.secondary:hover {
+  background: #dfbdbb;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* RESULTS */
+
+.output {
+  background: #f8efea;
+  border: 1px solid #ead9d4;
+  color: var(--wine);
+  border-radius: 5px;
+  padding: 15px;
+  margin-top: 14px;
+  font: italic 15px 'Playfair Display', serif;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  background: #edf0e8;
+  border-color: #d7e0ce;
+  color: #586d50;
+}
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.radio-row input {
+  width: auto;
+  accent-color: var(--wine);
+}
+
+/* PROFILE PREVIEW */
+
+.profile-preview {
+  background: #f8f0e9;
+  border: 1px dashed #d9bcb7;
+  border-radius: 5px;
+  padding: 25px;
+  margin-top: 24px;
+}
+
+.profile-preview .avatar {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--wine);
+  color: white;
+  border-radius: 50%;
+  font: 23px 'Playfair Display', serif;
+  margin-bottom: 15px;
+}
+
+.profile-preview h4 {
+  color: var(--wine);
+  font: 25px 'Playfair Display', serif;
+  margin: 8px 0;
+}
+
+.profile-preview p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* REGISTRATION STEPS */
+
+.step-indicator {
+  display: flex;
+  gap: 8px;
+  margin: 25px 0;
+}
+
+.step-indicator span {
+  flex: 1;
+  height: 5px;
+  border-radius: 10px;
+  background: #eee2dc;
+}
+
+.step-indicator span.active {
+  background: var(--wine);
+}
+
+.step-label {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+/* PORTFOLIO */
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.project {
+  padding: 22px;
+  background: #f8f0e9;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.project:nth-child(2) {
+  background: #f8eded;
+}
+
+.project:nth-child(3) {
+  background: #f0f0e8;
+}
+
+.project h4 {
+  color: var(--wine);
+  font: 21px 'Playfair Display', serif;
+  margin-bottom: 9px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* CODE EXPLANATION */
+
+.code-explanation {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.explain-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 23px;
+}
+
+.explain-card h3 {
+  color: var(--wine);
+  font: 21px 'Playfair Display', serif;
+  margin-bottom: 11px;
+}
+
+.explain-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+pre {
+  background: #421d28;
+  color: #f7e9dd;
+  border-radius: 4px;
+  padding: 17px;
+  margin-top: 15px;
+  overflow-x: auto;
+  font: 11px/1.8 Consolas, monospace;
+}
+
+.code-note {
+  color: var(--rose);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-top: 13px;
+}
+
+/* CLOSING */
+
+.bottom-note {
+  margin-top: 55px;
+  background: #f3e7dc;
+  border: 1px solid #e7d5c9;
+  padding: 38px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.bottom-note h2 {
+  color: var(--wine);
+  font: normal 32px 'Playfair Display', serif;
+}
+
+.bottom-note p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 24px 5px 8px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+footer span:last-child {
+  color: var(--wine);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+  body {
+    padding: 14px;
+  }
+
+  .topbar {
+    font-size: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 42px 27px;
+  }
+
+  .hero-art {
+    margin-top: 35px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hub-grid,
+  .exercise-grid,
+  .form-grid,
+  .project-list,
+  .code-explanation,
+  .bottom-note {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .section-title {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  footer {
+    flex-wrap: wrap;
+    line-height: 1.8;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <a href="../index.html" class="back">← Back to portfolio</a>
+    <strong>J. / The Creative Archive</strong>
+    <span>2026 · Web Programming</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Week 13 · Friday Edition</p>
+      <h1>React <em>Forms.</em></h1>
+      <p class="hero-desc">
+        From simple inputs to complete registration experiences.
+        Exploring how React collects information, manages form
+        state, and responds to the people using an interface.
+      </p>
+    </div>
+
+    <div class="hero-art">
+      <div class="form-art">
+        <div class="paper-line"></div>
+        <div class="paper-line short"></div>
+        <div class="paper-line"></div>
+        <div class="paper-line short"></div>
+        <div class="paper-box"></div>
+        <div class="paper-stamp">Approved ✳</div>
+      </div>
+      <div class="art-caption">The art of interaction</div>
+    </div>
+  </header>
+
+  <div class="marquee">
+    ✳ &nbsp; INPUT · MANAGE · VALIDATE · SUBMIT &nbsp; ✳
+    &nbsp; INPUT · MANAGE · SUBMIT &nbsp; ✳
+  </div>
+
+  <section class="intro">
+    <div class="intro-label">About this chapter</div>
+    <div>
+      <h2>Making forms interactive.</h2>
+      <p>
+        This week's topic focuses on React Forms and user input.
+        I explore how information is collected through input fields,
+        how React state stores and updates that information, and
+        how form events make a website respond to user actions.
+      </p>
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <h2>The Forms Collection</h2>
+    <span>FIVE INTERACTIVE SECTIONS · 01—05</span>
+  </div>
+
+  <nav class="hub-grid">
+    <a class="hub-link" href="#practice">
+      <div>
+        <strong>See Practice Challenge</strong>
+        <small>Exercises 1–3 · Basic form practice</small>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="hub-link" href="#profile">
+      <div>
+        <strong>See Student Profile Editor</strong>
+        <small>Update and preview profile information</small>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="hub-link" href="#feedback">
+      <div>
+        <strong>See Feedback Form</strong>
+        <small>Share course feedback</small>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="hub-link" href="#registration">
+      <div>
+        <strong>See Multi-Step Registration</strong>
+        <small>Complete registration step by step</small>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="hub-link" href="#portfolio">
+      <div>
+        <strong>See Portfolio</strong>
+        <small>Featured projects and contact form</small>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+  </nav>
+
+  <div id="root"></div>
+
+  <section class="content-section" id="code-guide">
+    <div class="section-title">
+      <h2>Understanding the Code</h2>
+      <span>HOW I BUILT IT</span>
+    </div>
+
+    <div class="code-explanation">
+
+      <div class="explain-card">
+        <h3>01 · useState Hook</h3>
+        <p>
+          useState stores information inside a React component.
+          When the user changes an input, the state is updated.
+          React then renders the new value on the screen.
+        </p>
+        <pre>const [name, setName] = useState("");
+
+setName("Jharna");</pre>
+        <div class="code-note">STATE STORES INFORMATION</div>
+      </div>
+
+      <div class="explain-card">
+        <h3>02 · Controlled Inputs</h3>
+        <p>
+          The input value is connected to React state.
+          The onChange event runs when the user types,
+          keeping the input and state synchronized.
+        </p>
+        <pre>&lt;input
+  value={name}
+  onChange={e =>
+    setName(e.target.value)
+  }
+/&gt;</pre>
+        <div class="code-note">VALUE + ONCHANGE</div>
+      </div>
+
+      <div class="explain-card">
+        <h3>03 · Form Submission</h3>
+        <p>
+          The onSubmit event handles the form. The
+          preventDefault method stops the browser's
+          normal page refresh so React can handle it.
+        </p>
+        <pre>function handleSubmit(e) {
+  e.preventDefault();
+  setSubmitted(true);
+}</pre>
+        <div class="code-note">HANDLE FORM EVENTS</div>
+      </div>
+
+      <div class="explain-card">
+        <h3>04 · Conditional Rendering</h3>
+        <p>
+          Conditional rendering shows content only when
+          a condition is true. Here, a success message
+          appears after a form has been submitted.
+        </p>
+        <pre>{submitted && (
+  &lt;p&gt;Thank you!&lt;/p&gt;
+)}</pre>
+        <div class="code-note">DISPLAY BASED ON STATE</div>
+      </div>
+
+      <div class="explain-card">
+        <h3>05 · Multi-Step Forms</h3>
+        <p>
+          A state variable keeps track of the current step.
+          Clicking Next changes the step number, allowing
+          the form to display the next part.
+        </p>
+        <pre>const [step, setStep] = useState(1);
+
+setStep(step + 1);</pre>
+        <div class="code-note">STATE CONTROLS FORM PROGRESS</div>
+      </div>
+
+      <div class="explain-card">
+        <h3>06 · React Components</h3>
+        <p>
+          Each form is created as a separate component.
+          This keeps the project organized and makes it
+          easier to manage individual sections.
+        </p>
+        <pre>function FeedbackForm() {
+  return (
+    &lt;form&gt;
+      ...
+    &lt;/form&gt;
+  );
+}</pre>
+        <div class="code-note">REUSABLE AND ORGANIZED CODE</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="bottom-note">
+    <h2>Every interaction starts with an input.</h2>
+    <p>
+      Through this week's exercises, I explored how React
+      connects user input with application state. Forms are
+      an important part of interactive websites, from simple
+      search fields to detailed registration experiences.
+    </p>
+  </div>
+
+  <footer>
+    <span>COMPUTER ENGINEERING · WEB PROGRAMMING</span>
+    <span>WEEK 13 · REACT FORMS</span>
+  </footer>
+
+</div>
+
+<script type="text/babel">
+const { useState } = React;
+
+/* EXERCISES 1–3 */
+
+function PracticeChallenge() {
+  const [text, setText] = useState("");
+  const [choice, setChoice] = useState("React");
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setSubmitted(true);
+  }
+
+  return (
+    <section className="content-section" id="practice">
+      <div className="section-title">
+        <h2>Practice Challenge</h2>
+        <span>01 · EXERCISES 1–3</span>
+      </div>
+
+      <div className="panel">
+        <h3>Getting started with forms</h3>
+        <p className="panel-description">
+          Three small exercises to practice text input,
+          selection, and form submission.
+        </p>
+
+        <div className="exercise-grid">
+
+          <div className="exercise-card">
+            <div className="exercise-number">EXERCISE 01</div>
+            <h4>Text Input</h4>
+            <p>
+              The onChange event captures the text entered
+              by the user and updates React state.
+            </p>
+            <label>Your message</label>
+            <input
+              value={text}
+              onChange={e => setText(e.target.value)}
+              placeholder="Type something..."
+            />
+            <div className="output">
+              {text || "Your text appears here."}
+            </div>
+          </div>
+
+          <div className="exercise-card">
+            <div className="exercise-number">EXERCISE 02</div>
+            <h4>Select Options</h4>
+            <p>
+              A select field lets the user choose an
+              option from a list.
+            </p>
+            <label>Choose a topic</label>
+            <select
+              value={choice}
+              onChange={e => setChoice(e.target.value)}
+            >
+              <option>React</option>
+              <option>JavaScript</option>
+              <option>HTML & CSS</option>
+              <option>Web Design</option>
+            </select>
+            <div className="output">
+              Selected: {choice}
+            </div>
+          </div>
+
+          <div className="exercise-card">
+            <div className="exercise-number">EXERCISE 03</div>
+            <h4>Form Submit</h4>
+            <p>
+              Submit the form and display a response
+              without refreshing the page.
+            </p>
+            <form onSubmit={handleSubmit}>
+              <label>Your name</label>
+              <input required placeholder="Enter your name" />
+              <button type="submit">Submit form</button>
+            </form>
+            {submitted && (
+              <div className="output success">
+                Form submitted successfully!
+              </div>
+            )}
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* STUDENT PROFILE EDITOR */
+
+function ProfileEditor() {
+  const [name, setName] = useState("Jharna");
+  const [major, setMajor] = useState("Computer Engineering");
+  const [year, setYear] = useState("2nd Year");
+  const [bio, setBio] = useState("Learning and creating through technology.");
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <section className="content-section" id="profile">
+      <div className="section-title">
+        <h2>Student Profile Editor</h2>
+        <span>02 · PROFILE FORM</span>
+      </div>
+
+      <div className="panel">
+        <h3>Your student information</h3>
+        <p className="panel-description">
+          Edit the information below and watch the profile
+          preview update as you type. This demonstrates
+          multiple controlled inputs.
+        </p>
+
+        <div className="form-grid">
+          <div className="field">
+            <label>Full name</label>
+            <input
+              value={name}
+              onChange={e => {
+                setName(e.target.value);
+                setSaved(false);
+              }}
+              placeholder="Your name"
+            />
+          </div>
+
+          <div className="field">
+            <label>Major</label>
+            <input
+              value={major}
+              onChange={e => {
+                setMajor(e.target.value);
+                setSaved(false);
+              }}
+              placeholder="Your major"
+            />
+          </div>
+
+          <div className="field full">
+            <label>Academic year</label>
+            <select
+              value={year}
+              onChange={e => {
+                setYear(e.target.value);
+                setSaved(false);
+              }}
+            >
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+
+          <div className="field full">
+            <label>About me</label>
+            <textarea
+              value={bio}
+              onChange={e => {
+                setBio(e.target.value);
+                setSaved(false);
+              }}
+              placeholder="Write a short introduction..."
+            />
+          </div>
+        </div>
+
+        <button onClick={() => setSaved(true)}>
+          Save profile
+        </button>
+
+        <div className="profile-preview">
+          <div className="avatar">
+            {name.trim() ? name.trim().charAt(0).toUpperCase() : "?"}
+          </div>
+          <div className="exercise-number">LIVE PROFILE PREVIEW</div>
+          <h4>{name || "Your Name"}</h4>
+          <p>{major || "Your Major"} · {year}</p>
+          <p>{bio || "Your introduction appears here."}</p>
+
+          {saved && (
+            <div className="output success">
+              Your profile has been saved in this page session!
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* COURSE FEEDBACK FORM */
+
+function FeedbackForm() {
+  const [name, setName] = useState("");
+  const [rating, setRating] = useState("Very good");
+  const [feedback, setFeedback] = useState("");
+  const [recommend, setRecommend] = useState("Yes");
+  const [submitted, setSubmitted] = useState(false);
+
+  function submitFeedback(event) {
+    event.preventDefault();
+    setSubmitted(true);
+  }
+
+  return (
+    <section className="content-section" id="feedback">
+      <div className="section-title">
+        <h2>Course Feedback Form</h2>
+        <span>03 · USER FEEDBACK</span>
+      </div>
+
+      <div className="panel">
+        <h3>Tell us about your experience</h3>
+        <p className="panel-description">
+          Feedback forms collect information and opinions.
+          This example combines text inputs, a dropdown,
+          radio buttons, and form submission.
+        </p>
+
+        <form onSubmit={submitFeedback}>
+          <div className="form-grid">
+            <div className="field">
+              <label>Your name</label>
+              <input
+                required
+                value={name}
+                onChange={e => {
+                  setName(e.target.value);
+                  setSubmitted(false);
+                }}
+                placeholder="Enter your name"
+              />
+            </div>
+
+            <div className="field">
+              <label>Course experience</label>
+              <select
+                value={rating}
+                onChange={e => {
+                  setRating(e.target.value);
+                  setSubmitted(false);
+                }}
+              >
+                <option>Excellent</option>
+                <option>Very good</option>
+                <option>Good</option>
+                <option>Average</option>
+                <option>Needs improvement</option>
+              </select>
+            </div>
+
+            <div className="field full">
+              <label>Would you recommend this course?</label>
+              <div className="radio-row">
+                {["Yes", "Maybe", "No"].map(option => (
+                  <label key={option}>
+                    <input
+                      type="radio"
+                      name="recommend"
+                      value={option}
+                      checked={recommend === option}
+                      onChange={e => {
+                        setRecommend(e.target.value);
+                        setSubmitted(false);
+                      }}
+                    />
+                    {option}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="field full">
+              <label>Share your feedback</label>
+              <textarea
+                required
+                value={feedback}
+                onChange={e => {
+                  setFeedback(e.target.value);
+                  setSubmitted(false);
+                }}
+                placeholder="What did you learn? What could be improved?"
+              />
+            </div>
+          </div>
+
+          <button type="submit">Submit feedback</button>
+        </form>
+
+        {submitted && (
+          <div className="output success">
+            Thank you, {name}! Your feedback has been
+            displayed successfully. Rating: {rating}.
+            Recommendation: {recommend}.
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* MULTI-STEP REGISTRATION */
+
+function Registration() {
+  const [step, setStep] = useState(1);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [course, setCourse] = useState("Web Programming");
+  const [finished, setFinished] = useState(false);
+
+  function nextStep(event) {
+    event.preventDefault();
+    setStep(step + 1);
+  }
+
+  function previousStep() {
+    setStep(step - 1);
+  }
+
+  function finishRegistration(event) {
+    event.preventDefault();
+    setFinished(true);
+  }
+
+  function restart() {
+    setStep(1);
+    setName("");
+    setEmail("");
+    setCourse("Web Programming");
+    setFinished(false);
+  }
+
+  return (
+    <section className="content-section" id="registration">
+      <div className="section-title">
+        <h2>Multi-Step Registration</h2>
+        <span>04 · STEP-BY-STEP FORM</span>
+      </div>
+
+      <div className="panel">
+        <h3>Student registration</h3>
+        <p className="panel-description">
+          This form divides registration into smaller steps.
+          React state remembers which step the user is currently on.
+        </p>
+
+        <div className="step-indicator">
+          {[1, 2, 3].map(number => (
+            <span
+              key={number}
+              className={step >= number ? "active" : ""}
+            />
+          ))}
+        </div>
+
+        {!finished ? (
+          <form onSubmit={step === 3 ? finishRegistration : nextStep}>
+            <div className="step-label">STEP {step} OF 3</div>
+
+            {step === 1 && (
+              <>
+                <h3>Personal information</h3>
+                <div className="field">
+                  <label>Full name</label>
+                  <input
+                    required
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    placeholder="Enter your full name"
+                  />
+                </div>
+
+                <div className="field">
+                  <label>Email address</label>
+                  <input
+                    required
+                    type="email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder="example@email.com"
+                  />
+                </div>
+              </>
+            )}
+
+            {step === 2 && (
+              <>
+                <h3>Course selection</h3>
+                <div className="field">
+                  <label>Choose your course</label>
+                  <select
+                    value={course}
+                    onChange={e => setCourse(e.target.value)}
+                  >
+                    <option>Web Programming</option>
+                    <option>Database Systems</option>
+                    <option>Computer Architecture</option>
+                    <option>Data Structures</option>
+                  </select>
+                </div>
+
+                <div className="output">
+                  Selected course: {course}
+                </div>
+              </>
+            )}
+
+            {step === 3 && (
+              <>
+                <h3>Review your details</h3>
+                <div className="output">
+                  Name: {name}<br />
+                  Email: {email}<br />
+                  Course: {course}
+                </div>
+                <p className="panel-description">
+                  Check your information before completing registration.
+                </p>
+              </>
+            )}
+
+            {step > 1 && (
+              <button
+                type="button"
+                className="secondary"
+                onClick={previousStep}
+              >
+                ← Back
+              </button>
+            )}
+
+            <button type="submit">
+              {step === 3 ? "Complete registration" : "Continue →"}
+            </button>
+          </form>
+        ) : (
+          <div className="output success">
+            <h3>Registration complete!</h3>
+            Welcome, {name}. Your selected course is {course}.
+            <br /><br />
+            <button onClick={restart}>Start again</button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* PORTFOLIO */
+
+function Portfolio() {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
+
+  function sendMessage(event) {
+    event.preventDefault();
+    setSent(true);
+  }
+
+  return (
+    <section className="content-section" id="portfolio">
+      <div className="section-title">
+        <h2>My Portfolio</h2>
+        <span>05 · PROJECTS & CONTACT</span>
+      </div>
+
+      <div className="panel">
+        <h3>A collection of my work</h3>
+        <p className="panel-description">
+          A portfolio introduces projects and skills.
+          The contact form demonstrates how visitors
+          can enter and submit a message.
+        </p>
+
+        <div className="project-list">
+          <div className="project">
+            <h4>Flower Diary</h4>
+            <p>
+              A creative web project exploring a soft visual
+              style using HTML, CSS, and JavaScript.
+            </p>
+          </div>
+
+          <div className="project">
+            <h4>Atmosphere</h4>
+            <p>
+              A weather dashboard displaying weather information
+              through an interactive interface.
+            </p>
+          </div>
+
+          <div className="project">
+            <h4>React Forms</h4>
+            <p>
+              A collection of exercises demonstrating React
+              state and form interactions.
+            </p>
+          </div>
+        </div>
+
+        <div style={{marginTop: 30}}>
+          <h3>Contact me</h3>
+
+          <form onSubmit={sendMessage}>
+            <div className="field">
+              <label>Your email</label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={e => {
+                  setEmail(e.target.value);
+                  setSent(false);
+                }}
+                placeholder="Your email address"
+              />
+            </div>
+
+            <div className="field">
+              <label>Your message</label>
+              <textarea
+                required
+                value={message}
+                onChange={e => {
+                  setMessage(e.target.value);
+                  setSent(false);
+                }}
+                placeholder="Write your message..."
+              />
+            </div>
+
+            <button type="submit">Send message</button>
+          </form>
+
+          {sent && (
+            <div className="output success">
+              Thank you! Your message has been displayed.
+              This is a front-end demonstration and does not
+              send an actual email.
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <PracticeChallenge />
+      <ProfileEditor />
+      <FeedbackForm />
+      <Registration />
+      <Portfolio />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 11-2 | The Garden Edit</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #faf3e9;
+  --paper: #fffaf5;
+  --ink: #493b43;
+  --muted: #887b7b;
+  --rose: #c77e83;
+  --peach: #e9ad91;
+  --coral: #d58c75;
+  --lavender: #aaa0b8;
+  --sage: #89977e;
+  --gold: #d4ad70;
+  --line: #eadbd0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 8% 10%, #f4d9c8 0, transparent 28%),
+    radial-gradient(ellipse at 92% 30%, #e8dce9 0, transparent 30%),
+    linear-gradient(145deg, #fbf3e9, #f7e9e1 55%, #f1e9ed);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  padding: 28px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1160px;
+  margin: auto;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #d9c8bd;
+  padding: 12px 3px 19px;
+  margin-bottom: 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topbar strong {
+  color: var(--rose);
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.back {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.back:hover {
+  color: var(--rose);
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 77% 40%, #f5c7a6 0, transparent 24%),
+    linear-gradient(115deg, #625466, #a47e87 48%, #d59b89);
+  color: #fff8ef;
+  min-height: 390px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  align-items: center;
+  padding: 58px 65px;
+  border-radius: 28px;
+  box-shadow: 0 18px 45px #745b6420;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid #fff5e866;
+  border-radius: 50%;
+  right: 25px;
+  top: -95px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid #fff5e866;
+  border-radius: 50%;
+  right: 80px;
+  top: -38px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.kicker {
+  color: #f8d8bd;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(65px, 8vw, 105px);
+  font-weight: normal;
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+.hero h1 em {
+  color: #f8c9a8;
+  font-family: 'Playfair Display', serif;
+  font-weight: normal;
+}
+
+.hero-desc {
+  max-width: 410px;
+  color: #f5e9e4;
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 25px;
+}
+
+.hero-art {
+  z-index: 2;
+  text-align: center;
+  position: relative;
+}
+
+.art-circle {
+  width: 220px;
+  height: 260px;
+  border-radius: 48% 48% 45% 45%;
+  border: 1px solid #f8d7bc;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #f3c3a544, #e4a2a344);
+  position: relative;
+  box-shadow: inset 0 0 35px #fff4e522;
+}
+
+.art-circle::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid #f8d7bc88;
+  border-radius: inherit;
+}
+
+.flower-symbol {
+  font-size: 105px;
+  color: #ffe2c7;
+  font-family: Georgia, serif;
+  text-shadow: 0 8px 25px #59475b55;
+}
+
+.art-caption {
+  font: italic 15px 'Playfair Display', serif;
+  color: #ffe1c8;
+  margin-top: 17px;
+  letter-spacing: 1px;
+}
+
+/* DECORATIVE STRIP */
+
+.marquee {
+  background: linear-gradient(90deg, #c9827d, #d69a83, #b99bb1);
+  color: #fff9f1;
+  padding: 14px;
+  text-align: center;
+  font: italic 14px 'Playfair Display', serif;
+  letter-spacing: 2px;
+  margin: 20px 0 40px;
+  border-radius: 12px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 35px;
+  padding: 10px 5px 35px;
+  border-bottom: 1px solid var(--line);
+}
+
+.intro-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--rose);
+  text-transform: uppercase;
+  padding-top: 7px;
+}
+
+.intro h2 {
+  font: normal 31px 'Playfair Display', serif;
+  color: #675467;
+  margin-bottom: 12px;
+}
+
+.intro p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+  max-width: 700px;
+}
+
+/* SECTION TITLE */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin: 48px 0 24px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  font: normal 39px 'Italiana', serif;
+  color: #675467;
+}
+
+.section-head span {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+/* ACTIVITY CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 23px;
+}
+
+.card {
+  background: #fffaf5eF;
+  border: 1px solid #eadbd2;
+  border-radius: 20px;
+  position: relative;
+  padding: 30px;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 7px 22px #735d5b0a;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px #735d5b18;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  left: 25px;
+  right: 25px;
+  top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--sage);
+}
+
+.card:nth-child(2)::after {
+  background: var(--rose);
+}
+
+.card:nth-child(3)::after {
+  background: var(--lavender);
+}
+
+.card:nth-child(4)::after {
+  background: var(--gold);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 26px;
+}
+
+.number {
+  font-size: 10px;
+  color: var(--rose);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.tag {
+  font-size: 9px;
+  color: #716579;
+  background: #eee7ed;
+  padding: 8px 13px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card:nth-child(2) .tag {
+  background: #f8e8e2;
+  color: #a96f70;
+}
+
+.card:nth-child(3) .tag {
+  background: #e9e5ef;
+  color: #776b8b;
+}
+
+.card:nth-child(4) .tag {
+  background: #f4eddb;
+  color: #947a4d;
+}
+
+.card h3 {
+  font: normal 31px 'Playfair Display', serif;
+  color: #675467;
+  margin-bottom: 11px;
+}
+
+.card-desc {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 23px;
+  min-height: 45px;
+}
+
+/* INTERACTIVE DEMO AREA */
+
+.demo {
+  background: linear-gradient(140deg, #f8eee6, #f3e9ee);
+  border: 1px solid #eadbd5;
+  border-radius: 15px;
+  padding: 22px;
+  min-height: 175px;
+}
+
+.card:nth-child(2) .demo {
+  background: linear-gradient(140deg, #f8e9e3, #f5edf0);
+}
+
+.card:nth-child(3) .demo {
+  background: linear-gradient(140deg, #eeeaf2, #f7ece8);
+}
+
+.card:nth-child(4) .demo {
+  background: linear-gradient(140deg, #f4eedf, #f7eae4);
+}
+
+.demo-label {
+  color: #a87578;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
+}
+
+.counter {
+  color: #675467;
+  font: normal 58px 'Italiana', serif;
+  margin-bottom: 12px;
+}
+
+/* BUTTONS */
+
+button {
+  background: #79677d;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .25s;
+  margin: 3px 3px 3px 0;
+}
+
+button:hover {
+  background: #bd7d7d;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px #8b6d7022;
+}
+
+button.secondary {
+  background: #e7b7a8;
+  color: #57464b;
+}
+
+button.secondary:hover {
+  background: #d99b96;
+}
+
+/* TEXT INPUT */
+
+input[type="text"] {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e1cfc8;
+  background: #fffaf6;
+  color: var(--ink);
+  border-radius: 9px;
+  outline: none;
+  font: 12px 'DM Sans', sans-serif;
+  margin-bottom: 17px;
+  transition: .2s;
+}
+
+input[type="text"]:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px #d99b9620;
+}
+
+.result {
+  color: #78617a;
+  font: italic 22px 'Playfair Display', serif;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+}
+
+/* CHECKLIST */
+
+.task-list {
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e6d8ce;
+  font-size: 12px;
+  color: #655861;
+}
+
+.task-list input {
+  accent-color: #a17d92;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.progress-note {
+  font-size: 10px;
+  color: #8c806b;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+/* CLOSING NOTE */
+
+.bottom-note {
+  margin-top: 50px;
+  background:
+    radial-gradient(circle at 90% 10%, #f4d2c1, transparent 35%),
+    linear-gradient(110deg, #e9dce7, #f4dfd3);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 25px;
+  border-radius: 22px;
+}
+
+.bottom-note h2 {
+  font: normal 34px 'Playfair Display', serif;
+  color: #675467;
+}
+
+.bottom-note p {
+  font-size: 12px;
+  color: #81747a;
+  line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 5px 8px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+footer span:last-child {
+  color: var(--rose);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+  body {
+    padding: 14px;
+  }
+
+  .topbar {
+    font-size: 8px;
+    flex-wrap: wrap;
+  }
+
+  .topbar strong {
+    font-size: 15px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 43px 27px;
+    border-radius: 20px;
+  }
+
+  .hero-art {
+    margin-top: 35px;
+  }
+
+  .art-circle {
+    width: 185px;
+    height: 215px;
+  }
+
+  .flower-symbol {
+    font-size: 85px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .section-head span {
+    text-align: left;
+  }
+
+  .bottom-note {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  footer {
+    flex-wrap: wrap;
+    line-height: 1.8;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="topbar">
+    <a href="../index.html" class="back">← Back to portfolio</a>
+    <strong>J. / The Creative Archive</strong>
+    <span>2026 · Web Programming</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="kicker">The learning collection · 11.02</p>
+      <h1>React <em>&</em><br>State.</h1>
+      <p class="hero-desc">
+        A little exploration of interactive interfaces.
+        Understanding how React remembers, changes, and
+        displays information through state.
+      </p>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-circle">
+        <span class="flower-symbol">✿</span>
+      </div>
+      <div class="art-caption">A study in interaction</div>
+    </div>
+  </header>
+
+  <div class="marquee">
+    ✳ &nbsp; LEARN · EXPLORE · CREATE &nbsp; ✳ &nbsp;
+    LEARN · EXPLORE · CREATE &nbsp; ✳
+  </div>
+
+  <section class="intro">
+    <div class="intro-label">About this chapter</div>
+    <div>
+      <h2>Small steps. Interactive ideas.</h2>
+      <p>
+        This collection focuses on React Hooks and the useState
+        function. Through four practical activities, I explore how
+        components manage information, respond to user actions,
+        and update the interface dynamically.
+      </p>
+    </div>
+  </section>
+
+  <div id="root"></div>
+
+  <div class="bottom-note">
+    <h2>Learning is a work in progress.</h2>
+    <p>
+      Every experiment is an opportunity to understand something
+      new. This page is part of my journey in web programming,
+      building confidence one component at a time.
+    </p>
+  </div>
+
+  <footer>
+    <span>COMPUTER ENGINEERING · WEB PROGRAMMING</span>
+    <span>THE GARDEN EDIT — 2026</span>
+  </footer>
+
+</div>
+
+<script type="text/babel">
+const { useState } = React;
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div className="card">
+      <div className="card-top">
+        <span className="number">01 / INTERACTION</span>
+        <span className="tag">useState</span>
+      </div>
+      <h3>The Counter</h3>
+      <p className="card-desc">
+        A simple counter that changes its value through
+        user interaction. Increase, decrease, or reset.
+      </p>
+      <div className="demo">
+        <div className="demo-label">Current value</div>
+        <div className="counter">{count}</div>
+        <button onClick={() => setCount(count + 1)}>+ Increase</button>
+        <button className="secondary" onClick={() => setCount(count - 1)}>
+          − Decrease
+        </button>
+        <button onClick={() => setCount(0)}>Reset</button>
+      </div>
+    </div>
+  );
+}
+
+function TextInput() {
+  const [name, setName] = useState("");
+
+  return (
+    <div className="card">
+      <div className="card-top">
+        <span className="number">02 / LIVE INPUT</span>
+        <span className="tag">Text State</span>
+      </div>
+      <h3>Live Text Preview</h3>
+      <p className="card-desc">
+        The interface responds immediately as text is entered
+        into the input field.
+      </p>
+      <div className="demo">
+        <div className="demo-label">Write something</div>
+        <input
+          type="text"
+          placeholder="Your name or a little thought..."
+          value={name}
+          onChange={e => setName(e.target.value)}
+        />
+        <div className="demo-label">Live preview</div>
+        <div className="result">
+          {name || "Your words appear here..."}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Toggle() {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div className="card">
+      <div className="card-top">
+        <span className="number">03 / VISIBILITY</span>
+        <span className="tag">Conditional UI</span>
+      </div>
+      <h3>Show & Hide</h3>
+      <p className="card-desc">
+        A Boolean state controls whether a message is
+        displayed or hidden on the screen.
+      </p>
+      <div className="demo">
+        <div className="demo-label">Toggle the message</div>
+        <button onClick={() => setVisible(!visible)}>
+          {visible ? "Hide message" : "Reveal message"}
+        </button>
+        {visible && (
+          <div className="result">
+            Every little step counts.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TaskList() {
+  const [tasks, setTasks] = useState([
+    { id: 1, text: "Understand React components", done: false },
+    { id: 2, text: "Practice the useState Hook", done: false },
+    { id: 3, text: "Build interactive interfaces", done: false }
+  ]);
+
+  const completed = tasks.filter(task => task.done).length;
+
+  function toggleTask(id) {
+    setTasks(tasks.map(task =>
+      task.id === id ? { ...task, done: !task.done } : task
+    ));
+  }
+
+  return (
+    <div className="card">
+      <div className="card-top">
+        <span className="number">04 / COLLECTION</span>
+        <span className="tag">Array State</span>
+      </div>
+      <h3>My Learning List</h3>
+      <p className="card-desc">
+        A checklist using an array in state. Mark each task
+        as completed and watch the progress change.
+      </p>
+      <div className="demo">
+        <div className="progress-note">
+          PROGRESS — {completed} / {tasks.length} COMPLETED
+        </div>
+        <ul className="task-list">
+          {tasks.map(task => (
+            <li key={task.id}>
+              <input
+                type="checkbox"
+                checked={task.done}
+                onChange={() => toggleTask(task.id)}
+              />
+              <span style={{
+                textDecoration: task.done ? "line-through" : "none",
+                opacity: task.done ? .5 : 1
+              }}>
+                {task.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <div className="section-head">
+        <h2>The Practice Journal</h2>
+        <span>FOUR INTERACTIVE STUDIES · 01—04</span>
+      </div>
+      <div className="grid">
+        <Counter />
+        <TextInput />
+        <Toggle />
+        <TaskList />
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+</body>
+</html>

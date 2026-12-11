@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 10 | Jharna Magar</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    background: #faf7f8;
+    color: #493d48;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #eadce4;
+    padding: 35px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px #493d480b;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    align-items: center;
+    gap: 25px;
+}
+
+.mirror-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.mirror {
+    width: 230px;
+    height: 340px;
+    padding: 9px;
+    border: 4px solid #d9b7c9;
+    border-radius: 120px 120px 12px 12px;
+    background: linear-gradient(135deg, #fff, #ead5e0, #fff);
+    box-shadow: 0 0 0 5px #f8edf2, 0 10px 22px #9d71831c;
+}
+
+.mirror img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 110px 110px 6px 6px;
+}
+
+.intro-text {
+    background: #fbf0f5;
+    padding: 30px;
+    border: 1px solid #f0dfe7;
+}
+
+.small-title {
+    color: #b77d99;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.intro-text p, .content p {
+    color: #776a75;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.tags span {
+    border: 1px solid #dfbfd0;
+    border-radius: 20px;
+    padding: 6px 12px;
+    color: #956b81;
+    font-size: 11px;
+}
+
+/* PROJECTS */
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h2 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.heading p {
+    color: #9b8793;
+    font-size: 12px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px 24px;
+    padding: 20px 0;
+}
+
+.card {
+    position: relative;
+    width: 145px;
+    padding: 9px 9px 16px;
+    background: white;
+    border: 1px solid #eadce4;
+    box-shadow: 0 5px 12px #493d4815;
+    text-align: center;
+    transform: rotate(-2deg);
+    text-decoration: none;
+    color: #493d48;
+    transition: .25s;
+}
+
+.card:nth-child(even) {
+    transform: rotate(2deg);
+    margin-top: 35px;
+}
+
+.card:hover {
+    transform: translateY(-7px) rotate(0);
+}
+
+.clip {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    width: 13px;
+    height: 25px;
+    background: #f8eaf1;
+    border: 1px solid #d6afc2;
+    transform: translateX(-50%);
+}
+
+.picture {
+    height: 110px;
+    background: #f8edf2;
+    display: grid;
+    place-items: center;
+    color: #b77d99;
+    font: 34px Georgia, serif;
+}
+
+.card strong {
+    display: block;
+    margin-top: 12px;
+    font: 15px Georgia, serif;
+}
+
+.card small {
+    display: block;
+    margin-top: 5px;
+    color: #a58b9a;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* WEEK 10 CONTENT */
+
+.content {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #eddee5;
+}
+
+.content h2 {
+    font-size: 25px;
+    text-align: center;
+}
+
+.content h3 {
+    color: #9b6c85;
+    font-size: 18px;
+    margin-top: 24px;
+}
+
+.content ul {
+    color: #776a75;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.step {
+    background: #fcf5f8;
+    border-left: 3px solid #d7aec1;
+    padding: 12px 17px;
+    margin: 12px 0;
+    color: #746573;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    color: #a58b99;
+    font: 13px Georgia, serif;
+    padding: 15px;
+}
+
+@media(max-width: 700px) {
+    body { padding: 15px 10px; }
+    .panel { padding: 22px 15px; }
+    .intro { grid-template-columns: 1fr; }
+    .mirror { width: 200px; height: 300px; }
+    h1 { font-size: 35px; }
+    .card { width: 130px; }
+    .card:nth-child(even) { margin-top: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<section class="panel intro">
+    <div class="mirror-wrap">
+        <div class="mirror">
+            <img src="../PORTFOLIO.jpg" alt="Jharna Magar">
+        </div>
+    </div>
+
+    <div class="intro-text">
+        <span class="small-title">WEEK 10 · MY WEB PROGRAMMING JOURNEY</span>
+        <h1>Jharna Magar</h1>
+        <p><strong>Computer Engineering Student</strong></p>
+        <p>
+            Welcome to my Week 10 portfolio. This page presents
+            my practical work, projects, skills and progress
+            throughout the web programming course.
+        </p>
+
+        <div class="tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Git</span>
+            <span>GitHub</span>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="heading">
+        <h2>My Projects & Coursework</h2>
+        <p>A few highlights from my practical assignments</p>
+    </div>
+
+    <div class="cards">
+        <a class="card" href="../WEEK6/FLOWER.HTML">
+            <span class="clip"></span>
+            <div class="picture">✿</div>
+            <strong>Flower Project</strong>
+            <small>WEEK 6</small>
+        </a>
+
+        <a class="card" href="../WEEK6/WEATHER.HTML">
+            <span class="clip"></span>
+            <div class="picture">☁</div>
+            <strong>Weather</strong>
+            <small>WEEK 6</small>
+        </a>
+
+        <a class="card" href="../WEEK6/RANDOMUSER.HTML">
+            <span class="clip"></span>
+            <div class="picture">♡</div>
+            <strong>Random User</strong>
+            <small>WEEK 6</small>
+        </a>
+
+        <a class="card" href="../WEEK7/SEARCH.HTML">
+            <span class="clip"></span>
+            <div class="picture">⌕</div>
+            <strong>Search</strong>
+            <small>WEEK 7</small>
+        </a>
+
+        <a class="card" href="../WEEK8/UPGRADEDREGISTRATION.HTML">
+            <span class="clip"></span>
+            <div class="picture">✉</div>
+            <strong>Registration</strong>
+            <small>WEEK 8</small>
+        </a>
+
+        <a class="card" href="../WEEK9/ACCESSIBILITY.HTML">
+            <span class="clip"></span>
+            <div class="picture">◇</div>
+            <strong>Accessibility</strong>
+            <small>WEEK 9</small>
+        </a>
+    </div>
+
+    <div class="content">
+        <h2>Week 10 · Skills & Progress</h2>
+
+        <h3>What I Have Learned</h3>
+        <ul>
+            <li>Creating web pages using HTML.</li>
+            <li>Styling and arranging layouts using CSS.</li>
+            <li>Working with JavaScript exercises.</li>
+            <li>Organizing projects and files.</li>
+            <li>Publishing and managing projects with GitHub.</li>
+        </ul>
+
+        <h3>Git & GitHub Practice</h3>
+        <div class="step">
+            <strong>1. Local Repository</strong><br>
+            Learning to manage project files and track changes locally.
+        </div>
+        <div class="step">
+            <strong>2. Commits and Branches</strong><br>
+            Practicing saving changes and organizing development work.
+        </div>
+        <div class="step">
+            <strong>3. Push and Pull Requests</strong><br>
+            Learning how to share changes through GitHub and collaborate.
+        </div>
+        <div class="step">
+            <strong>4. GitHub Pages</strong><br>
+            Publishing web projects online so they can be accessed through a link.
+        </div>
+
+        <h3>My Progress</h3>
+        <p>
+            From practicing basic HTML to building and publishing
+            web projects, I have continued developing my understanding
+            of web programming. Week 10 brings together my practical
+            work and the skills I have developed.
+        </p>
+    </div>
+</section>
+
+<footer>Jharna Magar · Computer Engineering</footer>
+
+</div>
+</body>
+</html>

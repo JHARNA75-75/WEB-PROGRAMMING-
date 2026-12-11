@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Daydream | Lifestyle Boutique</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+  --cream: #f6f0e5;
+  --white: #fffaf2;
+  --green: #405d49;
+  --dark: #3d392f;
+  --muted: #8e8375;
+  --pink: #e9c9c1;
+  --line: #e3d9cb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input { font: inherit; }
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+
+.logo span { color: #a77b70; }
+
+nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.bag-button {
+  border: none;
+  background: var(--green);
+  color: white;
+  border-radius: 30px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 440px;
+  padding: 85px 9%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(246,240,229,.97), rgba(246,240,229,.65)),
+    radial-gradient(circle at 80% 30%, #d7b8a8, transparent 40%),
+    linear-gradient(135deg, #e5d4bf, #a9b49c);
+}
+
+.hero-content { max-width: 570px; }
+
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 70px);
+  line-height: 1.08;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #766d61;
+  line-height: 1.8;
+  max-width: 430px;
+}
+
+.primary-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 30px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+section { padding: 75px 7%; }
+
+.section-heading { margin-bottom: 30px; }
+
+.section-heading h2 {
+  font-size: 38px;
+  margin: 0 0 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  position: relative;
+  height: 245px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #d8c9b7;
+  cursor: pointer;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.category-card:hover img { transform: scale(1.05); }
+
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(31,38,30,.75));
+}
+
+.category-info {
+  position: absolute;
+  z-index: 2;
+  bottom: 22px;
+  left: 22px;
+  color: white;
+}
+
+.category-info small {
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.category-info h3 {
+  font-size: 25px;
+  margin: 8px 0 0;
+}
+
+.collection-section { padding-top: 35px; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.filter-btn {
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 30px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.collection-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+#product-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#search {
+  width: min(300px, 100%);
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  outline: none;
+  background: var(--white);
+}
+
+#search:focus { border-color: var(--green); }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid #eee6da;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(65,55,40,.08);
+}
+
+.product-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  background: #e7ddcf;
+}
+
+.product-details { padding: 19px; }
+
+.product-category {
+  color: #9b796e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-details h3 {
+  font-size: 22px;
+  margin: 9px 0;
+}
+
+.description {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 34px;
+  line-height: 1.6;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  gap: 10px;
+}
+
+.price { font-weight: 700; }
+
+.add-button {
+  border: none;
+  border-radius: 25px;
+  background: var(--green);
+  color: white;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.add-button:hover { background: #2f4937; }
+
+.empty-message {
+  color: var(--muted);
+  padding: 30px 0;
+  grid-column: 1 / -1;
+}
+
+.bag-section { background: #eee5d8; }
+
+.cart-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid #d8ccbc;
+}
+
+.cart-item h3 {
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.cart-item small { color: var(--muted); }
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #cfc2b2;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.remove-button {
+  border: none;
+  background: none;
+  color: #a56d63;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.cart-summary {
+  max-width: 350px;
+  margin: 30px 0 0 auto;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 13px 0;
+  font-size: 14px;
+}
+
+.total {
+  border-top: 1px solid #d0c4b5;
+  padding-top: 18px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 15px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.clear-button {
+  border: none;
+  background: none;
+  color: #98776d;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#cart-empty {
+  color: var(--muted);
+  padding: 25px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  display: block;
+  color: var(--dark);
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+@media (max-width: 850px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .categories { grid-template-columns: 1fr; }
+  .category-card { height: 220px; }
+}
+
+@media (max-width: 560px) {
+  header { padding: 18px 5%; }
+  nav { gap: 12px; }
+  nav a { display: none; }
+  section { padding: 50px 5%; }
+  .products { grid-template-columns: 1fr; }
+  .product-image { height: 300px; }
+  .collection-tools { align-items: flex-start; flex-direction: column; }
+  .cart-item { flex-wrap: wrap; }
+  .cart-summary { max-width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Little <span>Daydream</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Collections</a>
+    <a href="#shop">Shop</a>
+    <button class="bag-button" onclick="goToBag()">
+      My Bag (<span id="bag-count">0</span>)
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">A little shop full of lovely things</div>
+    <h1>Find your little happiness.</h1>
+    <p>
+      Thoughtfully picked little things for your everyday life.
+      Discover green corners, everyday treasures and memories
+      waiting to be made.
+    </p>
+    <a href="#shop" class="primary-button">Explore the collection</a>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="section-heading">
+    <div class="eyebrow">Explore our little worlds</div>
+    <h2>Made for your everyday.</h2>
+    <p>Three little worlds, one lovely collection.</p>
+  </div>
+
+  <div class="categories">
+
+    <div class="category-card" onclick="chooseCategory('plants')">
+      <img src="../image/MONEY%20PLANT.jpg" alt="Indoor plants">
+      <div class="category-info">
+        <small>01 · Grow something</small>
+        <h3>Little Green Things</h3>
+      </div>
+    </div>
+
+    <div class="category-card" onclick="chooseCategory('totes')">
+      <img src="../image/BLUE%20TOTE%20BAG.jpg" alt="Tote bag">
+      <div class="category-info">
+        <small>02 · Carry your day</small>
+        <h3>Everyday Totes</h3>
+      </div>
+    </div>
+
+    <div class="category-card" onclick="chooseCategory('cameras')">
+      <img src="../image/BROWN%20CAMERA%20POUCH.jpg" alt="Camera pouch">
+      <div class="category-info">
+        <small>03 · Keep memories</small>
+        <h3>Camera Corner</h3>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="collection-section" id="shop">
+  <div class="section-heading">
+    <div class="eyebrow">The little things we love</div>
+    <h2>The collection</h2>
+    <p>Thoughtfully picked little things for you.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="chooseCategory('all', this)">All items</button>
+    <button class="filter-btn" onclick="chooseCategory('plants', this)">Indoor plants</button>
+    <button class="filter-btn" onclick="chooseCategory('totes', this)">Tote bags</button>
+    <button class="filter-btn" onclick="chooseCategory('cameras', this)">Camera pouches</button>
+    <button class="filter-btn" onclick="chooseCategory('accessories', this)">Accessories</button>
+  </div>
+
+  <div class="collection-tools">
+    <span id="product-count">Showing 8 products</span>
+    <input id="search" type="search" placeholder="Search the collection..." oninput="renderProducts()">
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="bag-section" id="bag">
+  <div class="cart-container">
+    <div class="section-heading">
+      <div class="eyebrow">Your lovely finds</div>
+      <h2>Your shopping bag</h2>
+      <p>A little happiness, ready to go.</p>
+    </div>
+
+    <div id="cart-items"></div>
+    <div id="cart-empty">Your bag is empty. Find something lovely!</div>
+
+    <div class="cart-summary" id="cart-summary" style="display:none">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="subtotal">₩0</span>
+      </div>
+      <div class="summary-line">
+        <span>Delivery</span>
+        <span id="delivery">₩3,000</span>
+      </div>
+      <div class="summary-line total">
+        <span>Total</span>
+        <span id="total">₩0</span>
+      </div>
+
+      <button class="checkout-button" onclick="checkout()">Continue to checkout</button>
+      <button class="clear-button" onclick="clearCart()">Clear shopping bag</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Little Daydream</strong>
+  Little things that make everyday life lovely.
+  <br>Made with love · 2026
+</footer>
+
+<script>
+const products = [
+  {
+    id: 1,
+    name: "Brown Camera Pouch",
+    category: "cameras",
+    description: "A cozy little home for your camera.",
+    price: 18000,
+    image: "../image/BROWN%20CAMERA%20POUCH.jpg"
+  },
+  {
+    id: 2,
+    name: "Blue Camera Pouch",
+    category: "cameras",
+    description: "A little color for your camera days.",
+    price: 18000,
+    image: "../image/BLUE%20CAMERA%20POUCH.jpg"
+  },
+  {
+    id: 3,
+    name: "Star Camera Pouch",
+    category: "cameras",
+    description: "A playful starry camera accessory.",
+    price: 20000,
+    image: "../image/STAR%20CAMERA%20POUCH.jpg"
+  },
+  {
+    id: 4,
+    name: "Red Camera Pouch",
+    category: "cameras",
+    description: "A pop of red for everyday adventures.",
+    price: 18000,
+    image: "../image/RED%20CAMERA%20POUCH.jpg"
+  },
+  {
+    id: 5,
+    name: "Totoro",
+    category: "accessories",
+    description: "A little Totoro-inspired find.",
+    price: 15000,
+    image: "../image/TOTORO.jpg"
+  },
+  {
+    id: 6,
+    name: "Totoro Plant",
+    category: "plants",
+    description: "A lovely little green addition.",
+    price: 12000,
+    image: "../image/TOTORO%20PLANT.jpg"
+  },
+  {
+    id: 7,
+    name: "Blue Tote Bag",
+    category: "totes",
+    description: "Your everyday carry-all companion.",
+    price: 16000,
+    image: "../image/BLUE%20TOTE%20BAG.jpg"
+  },
+  {
+    id: 8,
+    name: "Money Plant",
+    category: "plants",
+    description: "Bring a little greenery into your space.",
+    price: 10000,
+    image: "../image/MONEY%20PLANT.jpg"
+  }
+];
+
+let currentCategory = "all";
+let cart = [];
+
+function money(amount) {
+  return "₩" + amount.toLocaleString("en-US");
+}
+
+function renderProducts() {
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(product => {
+    const matchesCategory =
+      currentCategory === "all" || product.category === currentCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  document.getElementById("product-count").textContent =
+    "Showing " + filtered.length + " products";
+
+  const container = document.getElementById("products");
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<p class="empty-message">No products found. Try another search.</p>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      <img
+        class="product-image"
+        src="${product.image}"
+        alt="${product.name}"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      >
+      <div style="display:none;height:260px;background:#e7ddcf;color:#756c60;align-items:center;justify-content:center;text-align:center;padding:20px;">
+        Image not found<br>${product.name}
+      </div>
+      <div class="product-details">
+        <div class="product-category">${product.category}</div>
+        <h3>${product.name}</h3>
+        <p class="description">${product.description}</p>
+        <div class="product-bottom">
+          <span class="price">${money(product.price)}</span>
+          <button class="add-button" onclick="addToCart(${product.id})">
+            Add to bag +
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function chooseCategory(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  }
+
+  renderProducts();
+  document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+}
+
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ id, quantity: 1 });
+  }
+
+  renderCart();
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(item => item.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.id !== id);
+  }
+
+  renderCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(item => item.id !== id);
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById("cart-items");
+  const empty = document.getElementById("cart-empty");
+  const summary = document.getElementById("cart-summary");
+
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById("bag-count").textContent = count;
+
+  if (cart.length === 0) {
+    container.innerHTML = "";
+    empty.style.display = "block";
+    summary.style.display = "none";
+    return;
+  }
+
+  empty.style.display = "none";
+  summary.style.display = "block";
+
+  container.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+
+    return `
+      <div class="cart-item">
+        <div>
+          <h3>${product.name}</h3>
+          <small>${money(product.price)} each</small>
+        </div>
+
+        <div class="quantity">
+          <button onclick="changeQuantity(${item.id}, -1)">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeQuantity(${item.id}, 1)">+</button>
+        </div>
+
+        <strong>${money(product.price * item.quantity)}</strong>
+
+        <button class="remove-button" onclick="removeItem(${item.id})">
+          Remove
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  const subtotal = cart.reduce((sum, item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.quantity;
+  }, 0);
+
+  const delivery = 3000;
+
+  document.getElementById("subtotal").textContent = money(subtotal);
+  document.getElementById("delivery").textContent = money(delivery);
+  document.getElementById("total").textContent = money(subtotal + delivery);
+}
+
+function goToBag() {
+  document.getElementById("bag").scrollIntoView({ behavior: "smooth" });
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+
+  alert("Thank you for shopping at Little Daydream! This is a demo checkout.");
+  clearCart();
+}
+
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>

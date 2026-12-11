@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 11 | Web Programming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf8fa;
+    color: #38323a;
+    padding: 45px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.back {
+    display: inline-block;
+    color: #a46d91;
+    text-decoration: none;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #b17b9e;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #89818a;
+    line-height: 1.7;
+}
+
+.progress-box {
+    background: white;
+    border: 1px solid #eee5ed;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 30px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.progress-bar {
+    height: 7px;
+    background: #f1e9ef;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #c58eae;
+    transition: width .3s;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 35px 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #eee5ed;
+    border-radius: 15px;
+    padding: 25px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #49304410;
+    border-color: #d9b5cc;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.number {
+    color: #b17b9e;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.status {
+    font-size: 11px;
+    color: #a17a91;
+    background: #f8eff5;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #817984;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 72px;
+}
+
+.topic {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a16f90;
+    background: #faf3f8;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.done-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: #777078;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.done-label input {
+    accent-color: #b17b9e;
+    width: 15px;
+    height: 15px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 55px;
+    color: #aaa0aa;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <a class="back" href="../index.html">← Back to my portfolio</a>
+
+    <header>
+        <p class="tag">Web Programming · Week 11</p>
+        <h1>Week 11</h1>
+        <p class="subtitle">
+            Learning React, building reusable components, and exploring
+            interactive web applications.
+        </p>
+    </header>
+
+    <div class="progress-box">
+        <div class="progress-info">
+            <span>Homework progress</span>
+            <strong id="progressText">0 of 4 done</strong>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Homework</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-top">
+                <span class="number">HW 01</span>
+                <span class="status">React</span>
+            </div>
+            <h2>Portfolio Gallery</h2>
+            <p class="description">
+                Create reusable ProjectCard, ProjectList, and FilterBar
+                components. Use useState to filter projects by technology.
+            </p>
+            <span class="topic">Components · useState</span>
+            <label class="done-label">
+                <input type="checkbox" class="task">
+                Mark as completed
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="number">HW 02</span>
+                <span class="status">Props</span>
+            </div>
+            <h2>Student Directory</h2>
+            <p class="description">
+                Build a reusable StudentProfileCard component using five
+                props and display information for three students.
+            </p>
+            <span class="topic">Components · Props</span>
+            <label class="done-label">
+                <input type="checkbox" class="task">
+                Mark as completed
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="number">HW 03</span>
+                <span class="status">Arrays</span>
+            </div>
+            <h2>Course Catalog</h2>
+            <p class="description">
+                Create a CourseCard component with course title,
+                instructor, credits, and required status. Display
+                three courses from an array.
+            </p>
+            <span class="topic">Props · Arrays · map()</span>
+            <label class="done-label">
+                <input type="checkbox" class="task">
+                Mark as completed
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="number">HW 04</span>
+                <span class="status">Final project</span>
+            </div>
+            <h2>My Portfolio</h2>
+            <p class="description">
+                Build a personal portfolio using React project cards,
+                technology filters, and a skills section.
+            </p>
+            <span class="topic">React · Project Gallery</span>
+            <label class="done-label">
+                <input type="checkbox" class="task">
+                Mark as completed
+            </label>
+        </div>
+
+    </div>
+
+    <footer>
+        Web Programming · Week 11 · Computer Engineering
+    </footer>
+
+</div>
+
+<script>
+const tasks = document.querySelectorAll(".task");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+
+function updateProgress() {
+    const completed = document.querySelectorAll(".task:checked").length;
+    const total = tasks.length;
+
+    progressText.textContent = `${completed} of ${total} done`;
+    progressFill.style.width = `${(completed / total) * 100}%`;
+}
+
+tasks.forEach(task => {
+    task.addEventListener("change", updateProgress);
+});
+</script>
+
+</body>
+</html>
