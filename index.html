@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Jharna Magar's Computer Engineering student portfolio, featuring web programming assignments, projects, skills, and learning progress.">
+<meta name="description" content="Jharna Magar's Computer Engineering portfolio and web programming assignments.">
 <title>Jharna Magar | Portfolio</title>
 
 <style>
@@ -16,15 +16,12 @@
     --white: #fffaff;
     --text: #453653;
     --muted: #81748c;
+    --line: #e2d2ef;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -36,8 +33,8 @@ body {
 
 header {
     padding: 18px 8%;
-    background: rgba(255, 250, 255, 0.9);
-    border-bottom: 1px solid #e2d2ef;
+    background: rgba(255,250,255,.94);
+    border-bottom: 1px solid var(--line);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -71,13 +68,11 @@ nav {
     font-weight: bold;
 }
 
-.nav-links a:hover {
-    color: #a276b5;
-}
+.nav-links a:hover { color: #a276b5; }
 
 .hero {
     text-align: center;
-    padding: 95px 20px 85px;
+    padding: 90px 20px 80px;
 }
 
 .hero .intro {
@@ -104,12 +99,22 @@ nav {
     font-family: Georgia, serif;
     font-style: italic;
     font-size: 19px;
-    line-height: 1.8;
     color: #756580;
 }
 
-.hero a,
-.button {
+.student-id {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 16px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    color: var(--purple);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero a, .button {
     display: inline-block;
     margin-top: 20px;
     padding: 12px 27px;
@@ -117,11 +122,10 @@ nav {
     color: white;
     text-decoration: none;
     border-radius: 30px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
-.hero a:hover,
-.button:hover {
+.hero a:hover, .button:hover {
     background: var(--deep);
     transform: translateY(-2px);
 }
@@ -134,11 +138,11 @@ main {
 
 .section {
     background: var(--white);
-    border: 1px solid #e2d2ef;
+    border: 1px solid var(--line);
     border-radius: 22px;
     padding: 38px;
     margin-bottom: 28px;
-    box-shadow: 0 12px 30px rgba(80, 50, 110, 0.07);
+    box-shadow: 0 12px 30px rgba(80,50,110,.07);
     scroll-margin-top: 100px;
 }
 
@@ -154,8 +158,10 @@ main {
     text-align: center;
     color: var(--muted);
     margin: 0 auto 28px;
-    max-width: 600px;
+    max-width: 650px;
 }
+
+/* ABOUT */
 
 .about-text {
     max-width: 750px;
@@ -168,7 +174,7 @@ main {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
     gap: 18px;
 }
 
@@ -200,7 +206,7 @@ main {
 
 .skill-level {
     height: 100%;
-    background: linear-gradient(90deg, #9b79b4, #d4a8cc);
+    background: linear-gradient(90deg,#9b79b4,#d4a8cc);
     border-radius: 20px;
 }
 
@@ -216,7 +222,7 @@ main {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
     gap: 20px;
 }
 
@@ -224,13 +230,13 @@ main {
     padding: 25px;
     border: 1px solid #e5d8ef;
     border-radius: 17px;
-    background: linear-gradient(145deg, #f8f1fc, #fff7fb);
-    transition: 0.3s;
+    background: linear-gradient(145deg,#f8f1fc,#fff7fb);
+    transition: .3s;
 }
 
 .project-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgba(80, 50, 110, 0.09);
+    box-shadow: 0 10px 22px rgba(80,50,110,.09);
 }
 
 .project-number {
@@ -241,7 +247,7 @@ main {
 
 .project-card h3 {
     color: var(--deep);
-    font-family: Georgia, serif;
+    font-family: Georgia,serif;
     font-size: 22px;
     margin: 8px 0;
 }
@@ -255,13 +261,13 @@ main {
     display: inline-block;
     padding: 5px 11px;
     margin: 5px 4px 0 0;
-    background: #eee5fa;
+    background: var(--lavender);
     border-radius: 20px;
     color: var(--purple);
     font-size: 12px;
 }
 
-/* PROGRESS */
+/* PROGRESS TIMELINE */
 
 .timeline {
     max-width: 750px;
@@ -290,7 +296,7 @@ main {
 .timeline-item h3 {
     margin: 0 0 5px;
     color: var(--deep);
-    font-size: 18px;
+    font-size: 17px;
 }
 
 .timeline-item p {
@@ -303,14 +309,14 @@ main {
 
 .work h2 {
     text-align: center;
-    font-family: Georgia, serif;
+    font-family: Georgia,serif;
     font-size: 34px;
     color: var(--deep);
-    margin: 0 0 28px;
+    margin: 0 0 10px;
 }
 
-details {
-    margin-bottom: 12px;
+.assignment-group {
+    margin-bottom: 13px;
     border: 1px solid #dfcef1;
     border-radius: 12px;
     overflow: hidden;
@@ -319,8 +325,8 @@ details {
 
 summary {
     cursor: pointer;
-    padding: 19px 24px;
-    font-size: 19px;
+    padding: 17px 22px;
+    font-size: 17px;
     font-weight: bold;
     color: var(--deep);
     background: #eee5fa;
@@ -328,24 +334,35 @@ summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 }
 
-summary::-webkit-details-marker {
-    display: none;
-}
+summary::-webkit-details-marker { display: none; }
 
 summary::after {
     content: "+";
-    font-size: 25px;
+    font-size: 24px;
     color: var(--purple);
 }
 
-details[open] summary::after {
-    content: "−";
+details[open] summary::after { content: "−"; }
+
+summary:hover { background: #e4d5f3; }
+
+.week-number {
+    display: inline-block;
+    min-width: 35px;
+    margin-right: 10px;
+    color: #a17bb1;
+    font-family: Georgia,serif;
 }
 
-summary:hover {
-    background: #e4d5f3;
+.week-description {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    color: var(--muted);
+    margin-top: 3px;
 }
 
 .assignments {
@@ -354,22 +371,48 @@ summary:hover {
 }
 
 .assignments a {
-    display: block;
-    padding: 10px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 7px;
     color: var(--purple);
     text-decoration: none;
     border-bottom: 1px solid #eee5f5;
+    font-size: 14px;
+    transition: .2s;
 }
+
+.assignments a:last-child { border-bottom: 0; }
 
 .assignments a:hover {
     color: var(--deep);
-    padding-left: 12px;
+    padding-left: 15px;
+    background: #fbf7ff;
 }
+
+.open-label {
+    font-size: 10px;
+    color: #a58bb6;
+    white-space: nowrap;
+}
+
+.sequence-note {
+    background: linear-gradient(135deg,#f3eafa,#fceef5);
+    border: 1px solid #e8d9ef;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    color: #65556f;
+    font-size: 13px;
+}
+
+.sequence-note strong { color: var(--deep); }
 
 /* REFLECTION */
 
 .reflection {
-    background: linear-gradient(135deg, #f3eafa, #fceef5);
+    background: linear-gradient(135deg,#f3eafa,#fceef5);
     border-radius: 16px;
     padding: 25px;
     text-align: center;
@@ -379,7 +422,7 @@ summary:hover {
     max-width: 720px;
     margin: auto;
     color: #65556f;
-    font-family: Georgia, serif;
+    font-family: Georgia,serif;
     font-size: 17px;
 }
 
@@ -389,45 +432,42 @@ footer {
     text-align: center;
     padding: 35px 15px;
     color: var(--purple);
-    font-family: Georgia, serif;
+    font-family: Georgia,serif;
     font-style: italic;
 }
 
-@media (max-width: 650px) {
-    header {
-        padding: 16px 5%;
-    }
+footer p { margin: 5px; }
 
-    nav {
-        justify-content: center;
-    }
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+    header { padding: 16px 5%; }
+
+    nav { justify-content: center; }
 
     .nav-links {
         justify-content: center;
         gap: 13px;
     }
 
-    .hero {
-        padding: 65px 15px;
-    }
+    .hero { padding: 65px 15px; }
 
-    .section {
-        padding: 23px 17px;
-    }
+    .section { padding: 23px 17px; }
 
-    .skills-grid,
-    .projects-grid {
+    .skills-grid, .projects-grid {
         grid-template-columns: 1fr;
     }
 
     summary {
-        font-size: 16px;
-        padding: 16px;
+        font-size: 15px;
+        padding: 15px;
     }
 
-    .section-title {
-        font-size: 27px;
-    }
+    .section-title { font-size: 27px; }
+
+    .assignments { padding: 10px 14px; }
+
+    .assignments a { font-size: 13px; }
 }
 </style>
 </head>
@@ -452,13 +492,15 @@ footer {
     <p class="intro">WELCOME TO MY PORTFOLIO</p>
 
     <h1>Jharna Magar</h1>
-
     <h3>COMPUTER ENGINEERING STUDENT</h3>
 
     <p>
         Learning, creating and growing<br>
         one project at a time.
     </p>
+
+    <div class="student-id">STUDENT ID · 202539474</div>
+    <br>
 
     <a href="#my-work">Explore My Work ↓</a>
 </section>
@@ -505,7 +547,7 @@ footer {
             <h3>HTML</h3>
             <p>Building webpage structures and content.</p>
             <div class="skill-track">
-                <div class="skill-level" style="width: 75%;"></div>
+                <div class="skill-level" style="width:75%"></div>
             </div>
             <span class="level-label">Learning and Practising</span>
         </div>
@@ -514,16 +556,16 @@ footer {
             <h3>CSS</h3>
             <p>Styling websites, layouts and responsive designs.</p>
             <div class="skill-track">
-                <div class="skill-level" style="width: 65%;"></div>
+                <div class="skill-level" style="width:65%"></div>
             </div>
             <span class="level-label">Learning and Practising</span>
         </div>
 
         <div class="skill-card">
             <h3>JavaScript</h3>
-            <p>Learning basic interactions and website functionality.</p>
+            <p>Learning interactive features and website functionality.</p>
             <div class="skill-track">
-                <div class="skill-level" style="width: 35%;"></div>
+                <div class="skill-level" style="width:35%"></div>
             </div>
             <span class="level-label">Beginner</span>
         </div>
@@ -532,7 +574,7 @@ footer {
             <h3>Python</h3>
             <p>Developing basic programming knowledge.</p>
             <div class="skill-track">
-                <div class="skill-level" style="width: 20%;"></div>
+                <div class="skill-level" style="width:20%"></div>
             </div>
             <span class="level-label">Beginner</span>
         </div>
@@ -541,16 +583,16 @@ footer {
             <h3>GitHub</h3>
             <p>Uploading, organizing and publishing assignments.</p>
             <div class="skill-track">
-                <div class="skill-level" style="width: 45%;"></div>
+                <div class="skill-level" style="width:45%"></div>
             </div>
             <span class="level-label">Learning and Practising</span>
         </div>
 
         <div class="skill-card">
             <h3>Web Accessibility</h3>
-            <p>Learning to make websites easier for everyone to use.</p>
+            <p>Making websites easier for everyone to use.</p>
             <div class="skill-track">
-                <div class="skill-level" style="width: 50%;"></div>
+                <div class="skill-level" style="width:50%"></div>
             </div>
             <span class="level-label">Learning and Practising</span>
         </div>
@@ -558,7 +600,7 @@ footer {
     </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- FEATURED PROJECTS -->
 
 <section class="section" id="projects">
     <h2 class="section-title">Featured Projects</h2>
@@ -574,12 +616,13 @@ footer {
             <p>
                 A flower-themed website where visitors can discover
                 different flowers, explore their meanings and learn
-                about flower care. I also worked on improving its
-                accessibility and SEO.
+                about flower care. I also worked on accessibility and SEO.
             </p>
             <span class="project-tag">HTML</span>
             <span class="project-tag">CSS</span>
             <span class="project-tag">JavaScript</span>
+            <br>
+            <a class="button" href="WEEK6/FLOWER.HTML">View Project</a>
         </div>
 
         <div class="project-card">
@@ -587,7 +630,7 @@ footer {
             <h3>Web Programming Portfolio</h3>
             <p>
                 My personal portfolio website, created to organize
-                my weekly assignments, showcase projects and present
+                weekly assignments, showcase projects and present
                 my progress as a Computer Engineering student.
             </p>
             <span class="project-tag">HTML</span>
@@ -598,209 +641,441 @@ footer {
     </div>
 </section>
 
-<!-- MY PROGRESS -->
+<!-- LEARNING PROGRESS -->
 
 <section class="section" id="progress">
     <h2 class="section-title">My Learning Progress</h2>
     <p class="section-subtitle">
-        How my web programming journey has developed
+        My journey from basic HTML to React and Node.js
     </p>
 
     <div class="timeline">
 
         <div class="timeline-item">
             <h3>Week 2 — Getting Started with HTML</h3>
-            <p>
-                Started learning the basics of HTML and creating
-                simple webpages using different elements.
-            </p>
+            <p>Started learning HTML basics and creating simple webpages.</p>
         </div>
 
         <div class="timeline-item">
             <h3>Week 3 — Practising HTML</h3>
-            <p>
-                Practised more HTML exercises and learned how to
-                organize webpage content and structure.
-            </p>
+            <p>Practised HTML exercises and organized webpage content.</p>
         </div>
 
         <div class="timeline-item">
             <h3>Week 4 — Building Webpage Structure</h3>
-            <p>
-                Continued developing my understanding of HTML
-                through practical exercises.
-            </p>
+            <p>Continued developing my understanding of HTML elements.</p>
         </div>
 
         <div class="timeline-item">
             <h3>Week 5 — More HTML Practice</h3>
-            <p>
-                Improved my understanding of webpage elements
-                through additional coding exercises.
-            </p>
+            <p>Improved my understanding through additional exercises.</p>
         </div>
 
         <div class="timeline-item">
             <h3>Week 6 — Working with Web Data</h3>
-            <p>
-                Explored different webpage examples, including
-                country, flower, random user, random joke and
-                weather activities.
-            </p>
+            <p>Explored country, flower, random user, random joke and weather projects.</p>
         </div>
 
         <div class="timeline-item">
             <h3>Week 7 — Search Functionality</h3>
-            <p>
-                Created a search project and started exploring
-                interactive website features.
-            </p>
+            <p>Created a search project and explored interactive website features.</p>
         </div>
 
         <div class="timeline-item">
             <h3>Week 8 — CSS and Forms</h3>
-            <p>
-                Practised adding CSS, working with attributes
-                and creating login and registration forms.
-            </p>
+            <p>Practised CSS, attributes, login forms and registration forms.</p>
         </div>
 
         <div class="timeline-item">
-            <h3>Week 9 — Accessibility and Website Improvement</h3>
-            <p>
-                Worked on Flower Diary, learned about accessibility
-                and SEO, and used Google Lighthouse to evaluate
-                website quality.
-            </p>
+            <h3>Week 9 — Accessibility</h3>
+            <p>Worked on accessibility, SEO and website quality using Lighthouse.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 9-2 — Website Audit</h3>
+            <p>Continued learning about website evaluation and improvement.</p>
         </div>
 
         <div class="timeline-item">
             <h3>Week 10 — Portfolio Development</h3>
-            <p>
-                Improved my personal portfolio by adding an
-                introduction, technical skills, featured projects
-                and a learning progress timeline.
-            </p>
+            <p>Developed my personal portfolio and organized my projects and skills.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 11-2 — React Practice</h3>
+            <p>Practised building interactive interfaces with React.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 11 — Portfolio Gallery</h3>
+            <p>Worked on presenting projects through a portfolio gallery.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 12-1 — Practice</h3>
+            <p>Continued practising web programming concepts.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 12-2 — Weather Dashboard</h3>
+            <p>Worked on a weather dashboard project.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 13-2 — Portfolio Studio</h3>
+            <p>Continued developing my portfolio with React concepts.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 13 — React Forum</h3>
+            <p>Practised React through a forum-style application.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 14-2 — Node.js Exercises</h3>
+            <p>Explored Node.js, server-side JavaScript, modules and file handling.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 14 — API Integration</h3>
+            <p>Practised connecting APIs and working with real data in React.</p>
         </div>
 
     </div>
 </section>
 
-<!-- ASSIGNMENTS -->
+<!-- WEEKLY ASSIGNMENTS -->
 
 <section class="section work" id="my-work">
+
     <h2>My Weekly Assignments</h2>
     <p class="section-subtitle">
-        Explore my coursework and practical exercises
+        Explore my coursework and practical exercises in chronological order.
     </p>
 
-    <details>
-        <summary>Week 2</summary>
+    <div class="sequence-note">
+        <strong>My coursework collection</strong><br>
+        The assignments are arranged from the earliest week to the latest.
+        Open each week to access its original project page.
+    </div>
+
+    <!-- WEEK 2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">01</span>Week 2</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK2/EXERCISE1.html">Exercise 1</a>
-            <a href="WEEK2/EXERCISE2.html">Exercise 2</a>
-            <a href="WEEK2/EXERCISE3.html">Exercise 3</a>
-            <a href="WEEK2/EXERCISE4.html">Exercise 4</a>
-            <a href="WEEK2/EXERCISE5.html">Exercise 5</a>
-            <a href="WEEK2/EXERCISE6.html">Exercise 6</a>
-            <a href="WEEK2/EXERCISE7.html">Exercise 7</a>
-            <a href="WEEK2/EXERCISE8.html">Exercise 8</a>
+            <a href="WEEK2/EXERCISE1.html">Exercise 1 <span class="open-label">Open →</span></a>
+            <a href="WEEK2/EXERCISE2.html">Exercise 2 <span class="open-label">Open →</span></a>
+            <a href="WEEK2/EXERCISE3.html">Exercise 3 <span class="open-label">Open →</span></a>
+            <a href="WEEK2/EXERCISE4.html">Exercise 4 <span class="open-label">Open →</span></a>
+            <a href="WEEK2/EXERCISE5.html">Exercise 5 <span class="open-label">Open →</span></a>
+            <a href="WEEK2/EXERCISE6.html">Exercise 6 <span class="open-label">Open →</span></a>
+            <a href="WEEK2/EXERCISE7.html">Exercise 7 <span class="open-label">Open →</span></a>
+            <a href="WEEK2/EXERCISE8.html">Exercise 8 <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 2 Activity 2</summary>
+    <!-- WEEK 2 ACTIVITY 2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">02</span>Week 2 — Activity 2</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK2-1/EXERCISE1.HTML">Exercise 1</a>
-            <a href="WEEK2-1/EXERCISE2.HTML">Exercise 2</a>
-            <a href="WEEK2-1/EXERCISE3.HTML">Exercise 3</a>
-            <a href="WEEK2-1/EXERCISE4.HTML">Exercise 4</a>
-            <a href="WEEK2-1/EXERCISE5.HTML">Exercise 5</a>
-            <a href="WEEK2-1/EXERCISE6.HTML">Exercise 6</a>
-            <a href="WEEK2-1/EXERCISE7.HTML">Exercise 7</a>
-            <a href="WEEK2-1/EXERCISE8.HTML">Exercise 8</a>
+            <a href="WEEK2-1/EXERCISE1.HTML">Exercise 1 <span class="open-label">Open →</span></a>
+            <a href="WEEK2-1/EXERCISE2.HTML">Exercise 2 <span class="open-label">Open →</span></a>
+            <a href="WEEK2-1/EXERCISE3.HTML">Exercise 3 <span class="open-label">Open →</span></a>
+            <a href="WEEK2-1/EXERCISE4.HTML">Exercise 4 <span class="open-label">Open →</span></a>
+            <a href="WEEK2-1/EXERCISE5.HTML">Exercise 5 <span class="open-label">Open →</span></a>
+            <a href="WEEK2-1/EXERCISE6.HTML">Exercise 6 <span class="open-label">Open →</span></a>
+            <a href="WEEK2-1/EXERCISE7.HTML">Exercise 7 <span class="open-label">Open →</span></a>
+            <a href="WEEK2-1/EXERCISE8.HTML">Exercise 8 <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 3 – Part 1</summary>
+    <!-- WEEK 3 PART 1 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">03</span>Week 3 — Part 1</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK3-1/EXERCISE1.html">Exercise 1</a>
-            <a href="WEEK3-1/EXERCISE2.html">Exercise 2</a>
-            <a href="WEEK3-1/EXERCISE3.html">Exercise 3</a>
-            <a href="WEEK3-1/EXERCISE4.HTML">Exercise 4</a>
-            <a href="WEEK3-1/EXERCISE5.HTML">Exercise 5</a>
-            <a href="WEEK3-1/EXERCISE6.HTML">Exercise 6</a>
-            <a href="WEEK3-1/EXERCISE7.HTML">Exercise 7</a>
-            <a href="WEEK3-1/EXERCISE8.HTML">Exercise 8</a>
+            <a href="WEEK3-1/EXERCISE1.html">Exercise 1 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-1/EXERCISE2.html">Exercise 2 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-1/EXERCISE3.html">Exercise 3 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-1/EXERCISE4.HTML">Exercise 4 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-1/EXERCISE5.HTML">Exercise 5 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-1/EXERCISE6.HTML">Exercise 6 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-1/EXERCISE7.HTML">Exercise 7 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-1/EXERCISE8.HTML">Exercise 8 <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 3 – Part 2</summary>
+    <!-- WEEK 3 PART 2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">04</span>Week 3 — Part 2</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK3-2/EXERCISE1.HTML">Exercise 1</a>
-            <a href="WEEK3-2/EXERCISE2.HTML">Exercise 2</a>
-            <a href="WEEK3-2/ECERISE3.HTML">Exercise 3</a>
-            <a href="WEEK3-2/EXERCISE4.HTML">Exercise 4</a>
-            <a href="WEEK3-2/EXERCISE5.HTML">Exercise 5</a>
-            <a href="WEEK3-2/EXERCISE6.HTML">Exercise 6</a>
-            <a href="WEEK3-2/EXERCISE7.HTML">Exercise 7</a>
+            <a href="WEEK3-2/EXERCISE1.HTML">Exercise 1 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-2/EXERCISE2.HTML">Exercise 2 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-2/ECERISE3.HTML">Exercise 3 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-2/EXERCISE4.HTML">Exercise 4 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-2/EXERCISE5.HTML">Exercise 5 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-2/EXERCISE6.HTML">Exercise 6 <span class="open-label">Open →</span></a>
+            <a href="WEEK3-2/EXERCISE7.HTML">Exercise 7 <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 4</summary>
+    <!-- WEEK 4 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">05</span>Week 4</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK4/EXERCISE1.HTML">Exercise 1</a>
-            <a href="WEEK4/EXERCISE2.HTML">Exercise 2</a>
-            <a href="WEEK4/EXERCISE3.HTML">Exercise 3</a>
-            <a href="WEEK4/EXERCISE4.HTML">Exercise 4</a>
+            <a href="WEEK4/EXERCISE1.HTML">Exercise 1 <span class="open-label">Open →</span></a>
+            <a href="WEEK4/EXERCISE2.HTML">Exercise 2 <span class="open-label">Open →</span></a>
+            <a href="WEEK4/EXERCISE3.HTML">Exercise 3 <span class="open-label">Open →</span></a>
+            <a href="WEEK4/EXERCISE4.HTML">Exercise 4 <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 5</summary>
+    <!-- WEEK 5 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">06</span>Week 5</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK5/EXERCISE1.HTML">Exercise 1</a>
-            <a href="WEEK5/EXERCISE2.HTML">Exercise 2</a>
+            <a href="WEEK5/EXERCISE1.HTML">Exercise 1 <span class="open-label">Open →</span></a>
+            <a href="WEEK5/EXERCISE2.HTML">Exercise 2 <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 6</summary>
+    <!-- WEEK 6 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">07</span>Week 6</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK6/COUNTRY.HTML">Country</a>
-            <a href="WEEK6/FLOWER.HTML">Flower</a>
-            <a href="WEEK6/PLACEHOLDER.HTML">Placeholder</a>
-            <a href="WEEK6/RANDOMUSER.HTML">Random User</a>
-            <a href="WEEK6/RANDOMJOKE.HTML">Random Joke</a>
-            <a href="WEEK6/WEATHER.HTML">Weather</a>
+            <a href="WEEK6/COUNTRY.HTML">Country <span class="open-label">Open →</span></a>
+            <a href="WEEK6/FLOWER.HTML">Flower <span class="open-label">Open →</span></a>
+            <a href="WEEK6/PLACEHOLDER.HTML">Placeholder <span class="open-label">Open →</span></a>
+            <a href="WEEK6/RANDOMUSER.HTML">Random User <span class="open-label">Open →</span></a>
+            <a href="WEEK6/RANDOMJOKE.HTML">Random Joke <span class="open-label">Open →</span></a>
+            <a href="WEEK6/WEATHER.HTML">Weather <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 7</summary>
+    <!-- WEEK 7 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">08</span>Week 7</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK7/SEARCH.HTML">Search Project</a>
+            <a href="WEEK7/SEARCH.HTML">Search Project <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 8</summary>
+    <!-- WEEK 8 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">09</span>Week 8</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK8/ADDINGCSS.HTML">Adding CSS</a>
-            <a href="WEEK8/ARTIBUTES.HTML">Attributes</a>
-            <a href="WEEK8/LOGINFORM.HTML">Login Form</a>
-            <a href="WEEK8/REGISTRATION.HTML">Registration</a>
-            <a href="WEEK8/UPGRADEDREGISTRATION.HTML">Upgraded Registration</a>
+            <a href="WEEK8/ADDINGCSS.HTML">Adding CSS <span class="open-label">Open →</span></a>
+            <a href="WEEK8/ARTIBUTES.HTML">Attributes <span class="open-label">Open →</span></a>
+            <a href="WEEK8/LOGINFORM.HTML">Login Form <span class="open-label">Open →</span></a>
+            <a href="WEEK8/REGISTRATION.HTML">Registration <span class="open-label">Open →</span></a>
+            <a href="WEEK8/UPGRADEDREGISTRATION.HTML">Upgraded Registration <span class="open-label">Open →</span></a>
         </div>
     </details>
 
-    <details>
-        <summary>Week 9</summary>
+    <!-- WEEK 9 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span><span class="week-number">10</span>Week 9</span>
+        </summary>
         <div class="assignments">
-            <a href="WEEK9/ACCESSIBILITY.HTML">Accessibility Project</a>
+            <a href="WEEK9/ACCESSIBILITY.HTML">Accessibility Project <span class="open-label">Open →</span></a>
+        </div>
+    </details>
+
+    <!-- WEEK 9-2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">11</span>
+                Week 9-2 — Website Audit
+                <span class="week-description">Website evaluation and improvement</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK9-2/WEBSITEAUDIT.HTML">
+                Website Audit <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 10 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">12</span>
+                Week 10 — Personal Portfolio
+                <span class="week-description">Portfolio development and presentation</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK10/PERSONALPORTFOLIO.HTML">
+                Personal Portfolio <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 11-2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">13</span>
+                Week 11-2 — React Practice
+                <span class="week-description">React components and practice</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK11-2/REACTPRACTICE.HTML">
+                React Practice <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 11 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">14</span>
+                Week 11 — Portfolio Gallery
+                <span class="week-description">Gallery and portfolio presentation</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK11/PORTFOLIOGALLERY.HTML">
+                Portfolio Gallery <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 12-1 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">15</span>
+                Week 12-1 — Practice
+                <span class="week-description">Web programming practice</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK12-1/PRACTICE.HTML">
+                Practice <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 12-2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">16</span>
+                Week 12-2 — Weather Dashboard
+                <span class="week-description">Weather information and dashboard interface</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK12-2/WEATHERDASHBOARD.HTML">
+                Weather Dashboard <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 13-2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">17</span>
+                Week 13-2 — Portfolio Studio
+                <span class="week-description">React Router and portfolio development</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK13-2/PORTFOLIOSTUDIO.HTML">
+                Portfolio Studio <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 13 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">18</span>
+                Week 13 — React Forum
+                <span class="week-description">React application practice</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK13/REACTFORUM.HTML">
+                React Forum <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 14-2 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">19</span>
+                Week 14-2 — Node.js Exercises
+                <span class="week-description">Node.js, modules, server and file handling</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK14-2/NODEEXERCISE.HTML">
+                Node Exercise <span class="open-label">Open →</span>
+            </a>
+        </div>
+    </details>
+
+    <!-- WEEK 14 -->
+
+    <details class="assignment-group">
+        <summary>
+            <span>
+                <span class="week-number">20</span>
+                Week 14 — API Integration
+                <span class="week-description">React APIs, loading and error states</span>
+            </span>
+        </summary>
+        <div class="assignments">
+            <a href="WEEK14/API.HTML">
+                API Integration <span class="open-label">Open →</span>
+            </a>
         </div>
     </details>
 
@@ -813,13 +1088,13 @@ footer {
 
     <div class="reflection">
         <p>
-            My web programming journey has helped me move from
-            writing basic HTML exercises to creating and improving
-            complete websites. I have learned how HTML, CSS and
-            JavaScript work together, explored website accessibility
-            and SEO, and gained experience publishing my work online.
-            I am still learning, but every assignment has helped me
-            become more confident and motivated to improve.
+            My web programming journey has helped me move from writing
+            basic HTML exercises to creating and improving complete
+            websites. I have learned how HTML, CSS and JavaScript work
+            together, explored accessibility and SEO, developed
+            interactive projects with React, and started learning
+            Node.js and API integration. Every assignment has helped
+            me become more confident and motivated to improve.
         </p>
     </div>
 </section>
@@ -828,7 +1103,8 @@ footer {
 
 <footer>
     <p>Designed and created by Jharna Magar ♡</p>
-    <p>Computer Engineering Student | Web Programming Portfolio</p>
+    <p>Computer Engineering Student | Student ID: 202539474</p>
+    <p>Web Programming Portfolio · 2026</p>
 </footer>
 
 </body>
